@@ -70,7 +70,7 @@ export function LoginView({ onLoginSuccess }: LoginViewProps) {
     <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4 sm:p-8">
       <div className="w-full max-w-5xl bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
         {/* Left Editorial Showcase Column */}
-        <div className="lg:col-span-7 bg-slate-900 text-white p-7 sm:p-10 flex flex-col justify-between relative overflow-hidden">
+        <div className="lg:col-span-7 bg-slate-900 text-white p-7 sm:p-10 flex flex-col justify-center relative overflow-hidden">
           <img
             src={backdropImg}
             alt=""
@@ -104,21 +104,6 @@ export function LoginView({ onLoginSuccess }: LoginViewProps) {
               planeadas em sala de aula com recurso a{' '}
               <strong className="text-white font-semibold">Inteligência Artificial</strong>.
             </p>
-          </div>
-
-          <div className="relative z-10 mt-8 pt-6 border-t border-white/15 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs text-slate-300">
-            <div>
-              <div className="font-semibold text-white mb-0.5">01. Registo</div>
-              <div>Emissão de códigos únicos por turma e escola</div>
-            </div>
-            <div>
-              <div className="font-semibold text-white mb-0.5">02. Comprovação</div>
-              <div>Avaliação da sessão e comprovativo digital</div>
-            </div>
-            <div>
-              <div className="font-semibold text-white mb-0.5">03. Análise</div>
-              <div>Indicadores de horas e relatórios individuais</div>
-            </div>
           </div>
         </div>
 
