@@ -1,0 +1,1 @@
+INSERT INTO public.utilizadores (id, role, password) VALUES (1, 'formador', 'formacaoia*2026'), (2, 'camara', 'Coordenador*2026');

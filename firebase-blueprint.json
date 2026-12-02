@@ -1,0 +1,157 @@
+{
+  "entities": {
+    "Visita": {
+      "title": "Visita",
+      "description": "Registo de visita de acompanhamento aos formandos e respetiva avaliação/comprovativo.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Identificador UUID único da visita.",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "codigo": {
+          "type": "string",
+          "description": "Código único da visita no formato VIS-XXXX.",
+          "minLength": 8,
+          "maxLength": 16,
+          "pattern": "^VIS-[A-Z0-9]{4}$"
+        },
+        "escola": {
+          "type": "string",
+          "description": "Nome da escola ou agrupamento de escolas.",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "formando": {
+          "type": "string",
+          "description": "Nome completo do formando.",
+          "minLength": 1,
+          "maxLength": 150
+        },
+        "turma": {
+          "type": "string",
+          "description": "Nome da turma associada à visita.",
+          "maxLength": 100
+        },
+        "data": {
+          "type": "string",
+          "description": "Data da visita no formato YYYY-MM-DD.",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "hora": {
+          "type": "string",
+          "description": "Hora da visita no formato HH:MM.",
+          "minLength": 5,
+          "maxLength": 5,
+          "pattern": "^\\d{2}:\\d{2}$"
+        },
+        "estado": {
+          "type": "string",
+          "description": "Estado atual da visita.",
+          "enum": ["Pendente", "Comprovado"]
+        },
+        "rating": {
+          "type": "string",
+          "description": "Classificação atribuída pelo formando.",
+          "enum": ["", "Excelente", "Muito Bom", "Bom", "Suficiente", "Insuficiente"]
+        },
+        "feedback": {
+          "type": "string",
+          "description": "Comentário opcional do formando sobre a sessão.",
+          "maxLength": 2000
+        },
+        "data_av": {
+          "type": "string",
+          "description": "Data e hora da avaliação no formato pt-PT.",
+          "maxLength": 40
+        },
+        "created_at": {
+          "type": "string",
+          "description": "Timestamp de criação do registo.",
+          "minLength": 1,
+          "maxLength": 64
+        }
+      },
+      "required": [
+        "id",
+        "codigo",
+        "escola",
+        "formando",
+        "turma",
+        "data",
+        "hora",
+        "estado",
+        "rating",
+        "feedback",
+        "data_av",
+        "created_at"
+      ]
+    },
+    "Turma": {
+      "title": "Turma",
+      "description": "Turma de formação associada às visitas de acompanhamento.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "description": "Identificador numérico da turma."
+        },
+        "nome": {
+          "type": "string",
+          "description": "Nome da turma (ex: Turma 1, Turma 2).",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "created_at": {
+          "type": "string",
+          "description": "Timestamp de criação da turma.",
+          "minLength": 1,
+          "maxLength": 64
+        }
+      },
+      "required": ["id", "nome", "created_at"]
+    },
+    "Utilizador": {
+      "title": "Utilizador",
+      "description": "Credenciais de acesso por perfil (Formador e Coordenador/Câmara).",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "description": "Identificador numérico do perfil."
+        },
+        "role": {
+          "type": "string",
+          "description": "Perfil de acesso.",
+          "enum": ["formador", "camara"]
+        },
+        "passwordHash": {
+          "type": "string",
+          "description": "Hash SHA-256 em hexadecimal da palavra-passe de acesso.",
+          "minLength": 64,
+          "maxLength": 64,
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": ["id", "role", "passwordHash"]
+    }
+  },
+  "firestore": {
+    "/visitas/{visitaId}": {
+      "schema": { "$ref": "#/entities/Visita" },
+      "description": "Coleção principal das visitas de acompanhamento indexada pelo código único (VIS-XXXX)."
+    },
+    "/turmas/{turmaId}": {
+      "schema": { "$ref": "#/entities/Turma" },
+      "description": "Coleção das turmas de formação."
+    },
+    "/utilizadores/{roleId}": {
+      "schema": { "$ref": "#/entities/Utilizador" },
+      "description": "Configuração de autenticação dos perfis Formador e Coordenador."
+    }
+  }
+}

@@ -1,0 +1,110 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidVisita(data) {
+      return data.keys().hasAll([
+          'id', 'codigo', 'escola', 'formando', 'turma',
+          'data', 'hora', 'estado', 'rating', 'feedback', 'data_av', 'created_at'
+        ])
+        && data.keys().hasOnly([
+          'id', 'codigo', 'escola', 'formando', 'turma',
+          'data', 'hora', 'estado', 'rating', 'feedback', 'data_av', 'created_at'
+        ])
+        && data.id is string && data.id.size() >= 1 && data.id.size() <= 128
+        && data.codigo is string && data.codigo.size() >= 8 && data.codigo.size() <= 16
+        && data.codigo.matches('^VIS-[A-Z0-9]{4}$')
+        && data.escola is string && data.escola.size() >= 1 && data.escola.size() <= 200
+        && data.formando is string && data.formando.size() >= 1 && data.formando.size() <= 150
+        && data.turma is string && data.turma.size() <= 100
+        && data.data is string && data.data.size() == 10 && data.data.matches('^\\d{4}-\\d{2}-\\d{2}$')
+        && data.hora is string && data.hora.size() == 5 && data.hora.matches('^\\d{2}:\\d{2}$')
+        && data.estado is string && data.estado in ['Pendente', 'Comprovado']
+        && data.rating is string && data.rating in ['', 'Excelente', 'Muito Bom', 'Bom', 'Suficiente', 'Insuficiente']
+        && (
+          (data.estado == 'Pendente' && data.rating == '')
+          || (data.estado == 'Comprovado' && data.rating in ['Excelente', 'Muito Bom', 'Bom', 'Suficiente', 'Insuficiente'])
+        )
+        && data.feedback is string && data.feedback.size() <= 2000
+        && data.data_av is string && data.data_av.size() <= 40
+        && data.created_at is string && data.created_at.size() >= 1 && data.created_at.size() <= 64;
+    }
+
+    function isValidTurma(data) {
+      return data.keys().hasAll(['id', 'nome', 'created_at'])
+        && data.keys().hasOnly(['id', 'nome', 'created_at'])
+        && data.id is int && data.id >= 1
+        && data.nome is string && data.nome.size() >= 1 && data.nome.size() <= 100
+        && data.created_at is string && data.created_at.size() >= 1 && data.created_at.size() <= 64;
+    }
+
+    function isValidUtilizador(data) {
+      return data.keys().hasAll(['id', 'role', 'passwordHash'])
+        && data.keys().hasOnly(['id', 'role', 'passwordHash'])
+        && data.id is int && data.id >= 1
+        && data.role is string && data.role in ['formador', 'camara']
+        && data.passwordHash is string && data.passwordHash.size() == 64 && data.passwordHash.matches('^[a-f0-9]{64}$');
+    }
+
+    match /visitas/{visitaId} {
+      allow get: if isValidId(visitaId);
+      allow list: if resource.data.estado in ['Pendente', 'Comprovado'];
+      allow create: if isValidId(visitaId)
+        && isValidVisita(incoming())
+        && incoming().codigo == visitaId
+        && !exists(/databases/$(database)/documents/visitas/$(visitaId));
+      allow update: if isValidId(visitaId)
+        && isValidVisita(incoming())
+        && existing().estado == 'Pendente'
+        && incoming().estado == 'Comprovado'
+        && incoming().rating in ['Excelente', 'Muito Bom', 'Bom', 'Suficiente', 'Insuficiente']
+        && incoming().codigo == existing().codigo
+        && incoming().id == existing().id
+        && incoming().escola == existing().escola
+        && incoming().formando == existing().formando
+        && incoming().turma == existing().turma
+        && incoming().data == existing().data
+        && incoming().hora == existing().hora
+        && incoming().created_at == existing().created_at
+        && incoming().diff(existing()).affectedKeys().hasOnly(['estado', 'rating', 'feedback', 'data_av']);
+      allow delete: if isValidId(visitaId) && resource.data.codigo is string;
+    }
+
+    match /turmas/{turmaId} {
+      allow get: if isValidId(turmaId);
+      allow list: if resource.data.id >= 1;
+      allow create: if isValidId(turmaId)
+        && isValidTurma(incoming())
+        && !exists(/databases/$(database)/documents/turmas/$(turmaId));
+      allow update: if false;
+      allow delete: if isValidId(turmaId) && resource.data.nome is string;
+    }
+
+    match /utilizadores/{roleId} {
+      allow get: if isValidId(roleId) && roleId in ['formador', 'camara'];
+      allow list: if false;
+      allow create: if isValidId(roleId)
+        && roleId in ['formador', 'camara']
+        && isValidUtilizador(incoming())
+        && incoming().role == roleId
+        && !exists(/databases/$(database)/documents/utilizadores/$(roleId));
+      allow update: if false;
+      allow delete: if false;
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Acompanhamento aos Formandos",
+  "description": "Plataforma de acompanhamento, avaliação e análise de visitas aos formandos na formação Inteligência Artificial na Educação.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
