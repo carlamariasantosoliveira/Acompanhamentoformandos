@@ -5,13 +5,15 @@ import path from 'path';
 import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
+  const base = process.env.VITE_BASE_PATH || '/';
   return {
+    base,
     plugins: [
       react(),
       tailwindcss(),
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
-      // in production builds. Do not remove.
+      // in production builds, and removes raw SQL backup attachments from dist/.
       {
         name: 'copy-unbundled-src-assets',
         apply: 'build',
@@ -24,6 +26,10 @@ export default defineConfig(() => {
           const distAssets = path.resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
+          }
+          const distRawAttachments = path.resolve(distDir, 'assets/aistudio');
+          if (fs.existsSync(distRawAttachments)) {
+            fs.rmSync(distRawAttachments, {recursive: true, force: true});
           }
         },
       },

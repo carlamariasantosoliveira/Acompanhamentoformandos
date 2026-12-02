@@ -1,1 +1,0 @@
-INSERT INTO public.turmas (id, nome, created_at) VALUES (5, 'Turma 1', '2026-03-11 11:41:41.670583'), (6, 'Turma 2', '2026-04-04 18:21:38.320533'), (8, 'Turma3', '2026-10-21 14:20:56.202245');

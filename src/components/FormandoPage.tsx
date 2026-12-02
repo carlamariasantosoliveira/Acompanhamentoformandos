@@ -11,6 +11,7 @@ import {
   Search,
   ThumbsUp,
 } from 'lucide-react';
+import backdropImg from '../assets/images/editorial_cobalt_backdrop_1795238760786.jpg';
 import { evaluateVisita, fetchVisitaByCode } from '../firebase/repository';
 import type { RatingVisita, Visita } from '../types';
 import { formatDatePt } from '../utils/visitas';
@@ -184,7 +185,7 @@ export function FormandoPage({ initialCode = '' }: FormandoPageProps) {
     <div className="animate-fade-up max-w-2xl mx-auto">
       {/* Print Header */}
       <div className="phdr">
-        <img src="/logo-ia.jpg" alt="Logo IA na Educação" referrerPolicy="no-referrer" />
+        <img src={`${import.meta.env.BASE_URL}logo-ia.jpg`} alt="Logo IA na Educação" referrerPolicy="no-referrer" />
         <div>
           <div className="font-display text-base font-bold text-slate-900">
             Acompanhamento aos Formandos
@@ -431,7 +432,7 @@ export function FormandoPage({ initialCode = '' }: FormandoPageProps) {
         <section className="animate-fade-up">
           <div className="comprov rounded-2xl p-7 sm:p-8 bg-slate-900 text-white border border-slate-800 shadow-sm relative overflow-hidden">
             <img
-              src="/src/assets/images/editorial_cobalt_backdrop_1795238760786.jpg"
+              src={backdropImg}
               alt=""
               aria-hidden="true"
               referrerPolicy="no-referrer"

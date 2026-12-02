@@ -207,7 +207,7 @@ export function FormadorPage({ visitas, turmas, loading }: FormadorPageProps) {
     <div className="animate-fade-up">
       {/* Print Header */}
       <div className="phdr">
-        <img src="/logo-ia.jpg" alt="Logo IA na Educação" referrerPolicy="no-referrer" />
+        <img src={`${import.meta.env.BASE_URL}logo-ia.jpg`} alt="Logo IA na Educação" referrerPolicy="no-referrer" />
         <div>
           <div className="font-display text-base font-bold text-slate-900">
             Acompanhamento aos Formandos

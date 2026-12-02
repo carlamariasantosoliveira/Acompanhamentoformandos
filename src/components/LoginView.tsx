@@ -8,6 +8,7 @@ import {
   Lock,
   UserCheck,
 } from 'lucide-react';
+import backdropImg from '../assets/images/editorial_cobalt_backdrop_1795238760786.jpg';
 import { verifyRolePassword } from '../firebase/repository';
 import type { Role } from '../types';
 
@@ -71,7 +72,7 @@ export function LoginView({ onLoginSuccess }: LoginViewProps) {
         {/* Left Editorial Showcase Column */}
         <div className="lg:col-span-7 bg-slate-900 text-white p-7 sm:p-10 flex flex-col justify-between relative overflow-hidden">
           <img
-            src="/src/assets/images/editorial_cobalt_backdrop_1795238760786.jpg"
+            src={backdropImg}
             alt=""
             aria-hidden="true"
             referrerPolicy="no-referrer"
@@ -85,7 +86,7 @@ export function LoginView({ onLoginSuccess }: LoginViewProps) {
           <div className="relative z-10">
             <div className="inline-block bg-white rounded-xl px-4 py-2.5 shadow-sm mb-7">
               <img
-                src="/logo-ia.jpg"
+                src={`${import.meta.env.BASE_URL}logo-ia.jpg`}
                 alt="Logo IA na Educação"
                 referrerPolicy="no-referrer"
                 className="block w-full max-w-[300px] h-auto"
